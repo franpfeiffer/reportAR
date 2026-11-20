@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Qué datos usa ReportAR, para qué y cómo pedir que se borren.",
 };
 
-const UPDATED = "11 de noviembre de 2026";
+const UPDATED = "20 de noviembre de 2026";
 
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <p className="muted mt-4 text-sm">Última actualización: {UPDATED}</p>
       <p className="body-lead mt-5">
         ReportAR es un servicio para reportar problemas en la vía pública (baches, luminarias, basura,
-        inundaciones, árboles) y seguir su estado. Funciona en la app para Android, la app para iPhone y por
-        Telegram. No pedimos crear una cuenta ni tu nombre, mail o teléfono.
+        inundaciones, árboles) y robos, y seguir su estado. Funciona en la app para Android y la app para
+        iPhone. No pedimos crear una cuenta ni tu nombre, mail o teléfono.
       </p>
       <p>Responsable de los datos: Francisco Pfeiffer, Argentina. Contacto: {mail}.</p>
 
@@ -26,6 +26,10 @@ export default function PrivacyPage() {
         <li>
           <strong>El contenido del reporte:</strong> categoría, descripción, dirección, provincia, ciudad y,
           si lo marcás, el punto en el mapa (coordenadas).
+        </li>
+        <li>
+          <strong>Reportes de robo:</strong> además, el tipo de robo y, si lo indicás, cuándo pasó. El punto en
+          el mapa se guarda redondeado a unos 100 metros, para que no se pueda ubicar una casa o una persona.
         </li>
         <li>
           <strong>Ubicación:</strong> solo cuando tocás “Mi ubicación”, para completar el punto del reporte.
@@ -46,8 +50,8 @@ export default function PrivacyPage() {
           diagnóstico.
         </li>
         <li>
-          <strong>Telegram:</strong> si reportás por el bot, guardamos tu ID de usuario y de chat de Telegram
-          para poder responderte en esa conversación.
+          <strong>Telegram:</strong> ya no se puede reportar por Telegram. De los reportes que se enviaron por
+          el bot conservamos el ID de usuario y de chat de Telegram de quien los envió, y los podés pedir borrar.
         </li>
       </ul>
       <p>No usamos publicidad, no vendemos datos y no usamos herramientas de analítica ni rastreo.</p>
@@ -58,11 +62,17 @@ export default function PrivacyPage() {
         se muestran a cualquier persona en la app y al municipio que corresponde. No incluyas datos personales
         tuyos ni de otras personas en la descripción, y evitá fotos donde se vean caras o patentes.
       </p>
+      <p>
+        Con los reportes de robo de los últimos 90 días mostramos un mapa de zonas (ninguno, pocos, algunos o
+        muchos robos reportados), agrupados en cuadrículas de unos 500 metros. Una zona solo se marca si tiene al
+        menos 3 reportes. Este mapa se basa en lo que reportan los vecinos y no es un dato oficial.
+      </p>
 
       <h2>Para qué los usamos</h2>
       <ul>
         <li>Registrar el reporte, mostrarlo a la comunidad y al municipio responsable, y dejarte seguir su estado.</li>
-        <li>Estimar la urgencia del problema según la descripción y la categoría.</li>
+        <li>Estimar la urgencia del problema según la descripción y la categoría (no se hace con los robos).</li>
+        <li>Mostrar las zonas con reportes de robo.</li>
         <li>Convertir direcciones en puntos del mapa y al revés.</li>
         <li>Prevenir abusos y mantener el servicio funcionando.</li>
       </ul>
@@ -76,7 +86,7 @@ export default function PrivacyPage() {
         <li><strong>Municipios:</strong> ven los reportes de su zona para gestionarlos.</li>
         <li>
           <strong>TypeSafe:</strong> recibe la descripción y la categoría (no la dirección ni la foto) para
-          estimar la urgencia.
+          estimar la urgencia. Los reportes de robo no se le envían.
         </li>
         <li>
           <strong>OpenStreetMap (Nominatim):</strong> recibe la dirección o las coordenadas que buscás, a través
@@ -91,7 +101,10 @@ export default function PrivacyPage() {
           en Estados Unidos), nuestro servidor privado y Vercel (panel web). Solo procesan los datos para
           prestarnos el servicio.
         </li>
-        <li><strong>Telegram</strong>, si usás el bot.</li>
+        <li>
+          <strong>Apple y Google:</strong> la app consulta App Store o Google Play para saber si hay una versión
+          nueva y pedirte que actualices. No les mandamos datos tuyos ni de tus reportes.
+        </li>
       </ul>
       <p>Algunos de estos proveedores están fuera de Argentina, así que los datos pueden transferirse a otros países.</p>
 

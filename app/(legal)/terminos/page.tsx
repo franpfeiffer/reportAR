@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Reglas para publicar reportes en ReportAR.",
 };
 
-const UPDATED = "7 de noviembre de 2026";
+const UPDATED = "20 de noviembre de 2026";
 
 export default function TermsPage() {
   const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -16,7 +16,7 @@ export default function TermsPage() {
       <h1 className="page-title">Condiciones de uso</h1>
       <p className="muted mt-4 text-sm">Última actualización: {UPDATED}</p>
       <p className="body-lead mt-5">
-        Al enviar un reporte en ReportAR (en la app o por Telegram) aceptás estas condiciones. Si no estás de
+        Al enviar un reporte en ReportAR aceptás estas condiciones. Si no estás de
         acuerdo, no envíes reportes.
       </p>
 
@@ -25,6 +25,14 @@ export default function TermsPage() {
         ReportAR sirve para reportar problemas en la vía pública y seguir su estado. Es un proyecto independiente:
         no es un servicio oficial de ningún gobierno ni municipio, y no garantiza que el problema se resuelva ni
         en qué plazo.
+      </p>
+
+      <h2>Reportes de robo</h2>
+      <p>
+        Reportar un robo en ReportAR no reemplaza la denuncia policial. Si estás en peligro, llamá al 911, y hacé
+        la denuncia en la comisaría o en el sitio web de tu provincia. No acuses a personas concretas ni incluyas
+        nombres, fotos de caras o patentes. El mapa de zonas se arma con los reportes de los vecinos: no es una
+        estadística oficial ni dice que una zona sea segura o insegura.
       </p>
 
       <h2>Tolerancia cero con el contenido abusivo</h2>

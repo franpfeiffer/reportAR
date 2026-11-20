@@ -30,6 +30,15 @@ export default function SupportPage() {
         y que la app tenga permiso. También podés escribir la dirección o marcar el punto en el mapa.
       </p>
       <p>
+        <strong>¿Reportar un robo sirve como denuncia?</strong> No. Si estás en peligro llamá al 911, y hacé la
+        denuncia en la comisaría o en el sitio web de tu provincia. El reporte en ReportAR ayuda a que los
+        vecinos vean qué zonas tienen más robos reportados.
+      </p>
+      <p>
+        <strong>La app me pide actualizar.</strong> Cuando sale una versión nueva hay que instalarla desde App
+        Store o Google Play para seguir usando la app.
+      </p>
+      <p>
         <strong>¿Quién resuelve el problema?</strong> ReportAR ordena los reclamos y los muestra al municipio
         que corresponde. La reparación depende de cada municipio.
       </p>
