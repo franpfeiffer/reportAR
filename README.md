@@ -1,6 +1,6 @@
 # ReportAR · Panel municipal
 
-This Next.js app is the **admin panel** for ReportAR. Citizens report through the native iOS/Android apps and the Telegram bot. The backend (reports, photos, geography, bots, classification) is the Go API in [`reportAR-server`](../reportAR-server); its contract is in that repo's `API.md`.
+This Next.js app is the **admin panel** for ReportAR. Citizens report through the native iOS/Android apps. The backend (reports, photos, geography, bots, classification) is the Go API in [`reportAR-server`](../reportAR-server); its contract is in that repo's `API.md`.
 
 ## How it works
 
@@ -19,5 +19,3 @@ pnpm lint && pnpm build
 ```
 
 `REPORTAR_API_URL` is the Go API origin (for example `http://localhost:8080`). The Go API must use the same `NEON_AUTH_BASE_URL` so it can verify the JWT.
-
-The Telegram bot (n8n workflows) lives in `integrations/telegram-bot`. Run its tests with `npm test` from that folder.

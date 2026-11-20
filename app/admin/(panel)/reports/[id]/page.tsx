@@ -38,7 +38,6 @@ export default async function ReportDetail({ params, searchParams }: {
         </div>
         <dl className="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-sm">
           <dt className="text-muted">Recibido</dt><dd>{formatDateTime(report.createdAt)}</dd>
-          <dt className="text-muted">Canal</dt><dd>{report.source === "TELEGRAM" ? "Telegram" : "Formulario web"}</dd>
           <dt className="text-muted">Área</dt><dd>{report.assignedArea ?? "Sin asignar"}</dd>
           {report.dueAt && <><dt className="text-muted">Plazo</dt><dd className={overdue ? "font-semibold text-danger" : ""}>{formatDate(report.dueAt)}{overdue && " · vencido"}</dd></>}
         </dl>
