@@ -49,10 +49,6 @@ export default function PrivacyPage() {
           registros técnicos del servidor pueden incluir la IP por un tiempo corto, para seguridad y
           diagnóstico.
         </li>
-        <li>
-          <strong>Telegram:</strong> ya no se puede reportar por Telegram. De los reportes que se enviaron por
-          el bot conservamos el ID de usuario y de chat de Telegram de quien los envió, y los podés pedir borrar.
-        </li>
       </ul>
       <p>No usamos publicidad, no vendemos datos y no usamos herramientas de analítica ni rastreo.</p>
 
