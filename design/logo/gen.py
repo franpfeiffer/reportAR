@@ -4,6 +4,7 @@ ROADS = "M404,0h216v1024h-216zM0,404h1024v216h-1024z"
 PIN = "M512,750L367,522.4A172,172 0 1 1 657,522.4Z"
 HOLE = "M512,320a110,110 0 1 0 0.01,0z"
 CHECK = "M454,434l44,44l82,-94"
+POTHOLES = open("potholes.txt").read().strip()  # traced from the source art
 TILE = "M232,0h560a232,232 0 0 1 232,232v560a232,232 0 0 1 -232,232h-560a232,232 0 0 1 -232,-232v-560a232,232 0 0 1 232,-232z"
 
 def dashes(start, end):
@@ -26,6 +27,7 @@ def dash_path(extent):
 
 def svg(tile=False, dashed=True):
     body = [f'<rect width="1024" height="1024" fill="{TEAL}"/>', f'<path d="{ROADS}" fill="{MIST}"/>']
+    body.append(f'<path d="{POTHOLES}" fill="{TEAL}" fill-rule="evenodd"/>')
     if dashed: body.append(f'<path d="{dash_path(0)}" fill="{TEAL}"/>')
     body += [f'<path d="{PIN}" fill="{CORAL}"/>', f'<path d="{HOLE}" fill="{TEAL}"/>',
              f'<path d="{CHECK}" fill="none" stroke="{MIST}" stroke-width="32" stroke-linecap="square"/>']
@@ -48,13 +50,13 @@ def p(d, fill=None, stroke=None, width=None, evenodd=False):
 # Adaptive icon: the 1024 logo fills the 72dp visible area of a 108dp layer -> viewport 1536, logo offset 256.
 G = '    <group android:translateX="256" android:translateY="256">\n'
 bg = vector(1536, 108, f'    <path android:pathData="M0,0h1536v1536h-1536z" android:fillColor="{TEAL}" />\n' + G
-            + p("M404,-256h216v1536h-216zM-256,404h1536v216h-1536z", MIST) + p(dash_path(256), TEAL) + "    </group>\n")
+            + p("M404,-256h216v1536h-216zM-256,404h1536v216h-1536z", MIST) + p(POTHOLES, TEAL, evenodd=True) + p(dash_path(256), TEAL) + "    </group>\n")
 fg = vector(1536, 108, G + p(PIN, CORAL) + p(HOLE, TEAL) + p(CHECK, stroke=MIST, width=32) + "    </group>\n")
 mono = vector(1536, 108, G + p(PIN + HOLE, "#000000", evenodd=True) + p(CHECK, stroke="#000000", width=32) + "    </group>\n")
 mark = vector(1024, 32, f'    <group>\n        <clip-path android:pathData="{TILE}" />\n'
-              + p("M0,0h1024v1024h-1024z", TEAL) + p(ROADS, MIST) + p(PIN, CORAL) + p(HOLE, TEAL) + p(CHECK, stroke=MIST, width=32) + "    </group>\n")
+              + p("M0,0h1024v1024h-1024z", TEAL) + p(ROADS, MIST) + p(POTHOLES, TEAL, evenodd=True) + p(dash_path(0), TEAL) + p(PIN, CORAL) + p(HOLE, TEAL) + p(CHECK, stroke=MIST, width=32) + "    </group>\n")
 
-files = {"logo.svg": svg(), "mark.svg": svg(tile=True, dashed=False),
+files = {"logo.svg": svg(), "mark.svg": svg(tile=True),
          "ic_launcher_background.xml": bg, "ic_launcher_foreground.xml": fg, "ic_launcher_monochrome.xml": mono, "brand_mark.xml": mark}
 for name, text in files.items():
     open(name, "w").write(text)
