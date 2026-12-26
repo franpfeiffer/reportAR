@@ -40,3 +40,7 @@ export async function runWaterSource(id: string) {
 export async function updateWaterAlert(id: string, action: string, note: string) {
   return send(`alerts/${encodeURIComponent(id)}`, "PATCH", { action, note });
 }
+
+export async function updateWell(id: string, action: string, note: string) {
+  return send(`wells/${encodeURIComponent(id)}`, "PATCH", { action, note });
+}

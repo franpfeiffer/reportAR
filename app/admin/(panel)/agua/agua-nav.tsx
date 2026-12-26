@@ -5,6 +5,7 @@ export function AguaNav({ current }: { current: string }) {
   const links = [
     ...Object.entries(waterQueues).map(([key, label]) => ({ key, label, href: `/admin/agua?queue=${key}` })),
     { key: "alertas", label: "Alertas", href: "/admin/agua/alertas" },
+    { key: "pozos", label: "Pozos", href: "/admin/agua/pozos" },
     { key: "fuentes", label: "Fuentes", href: "/admin/agua/fuentes" },
     { key: "registro", label: "Registro", href: "/admin/agua/registro" },
     { key: "ajustes", label: "Ajustes", href: "/admin/agua/ajustes" },

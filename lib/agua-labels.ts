@@ -10,6 +10,7 @@ export const waterActions: Record<string, string> = {
   dismiss_flags: "Descartó las denuncias", remove_photo: "Eliminó la foto", delete: "Eliminó el aviso", config: "Cambió un ajuste", import: "Pidió una importación",
   alert_pause: "Pausó una alerta", alert_resume: "Reanudó una alerta", alert_cancel: "Canceló una alerta",
   alert_mark_correct: "Marcó una alerta como correcta", alert_mark_false: "Marcó una alerta como falsa alarma", alert_clear_verdict: "Borró la evaluación de una alerta",
+  well_hide: "Ocultó un análisis de pozo", well_show: "Volvió a mostrar un análisis de pozo", well_delete: "Eliminó un análisis de pozo",
 };
 export const waterSettings: Record<string, { label: string; help: string }> = {
   reports_enabled: { label: "Reportar Agua activado", help: "1 lo muestra en las apps; 0 lo pausa. En pausa, los teléfonos guardan los avisos y los envían después." },
@@ -36,6 +37,8 @@ export const waterSettings: Record<string, { label: string; help: string }> = {
   community_meters: { label: "Aviso de vecinos: metros", help: "Distancia máxima entre los avisos." },
   community_alert_minutes: { label: "Aviso de vecinos: duración en minutos", help: "Desde el último aviso. Si no llegan más, vence." },
   alert_cooldown_minutes: { label: "Minutos entre notificaciones por lugar", help: "Dentro de ese tiempo, otra alerta del mismo tipo espera, salvo que sea más grave." },
+  wells_enabled: { label: "Agua de pozo en las apps", help: "1 muestra la sección para cargar análisis de laboratorio y el mapa por zonas; 0 la oculta. Borrar lo compartido funciona siempre." },
+  wells_min_phones: { label: "Agua de pozo: teléfonos por zona", help: "Una zona de unos 10 km muestra una sustancia recién con esta cantidad de teléfonos, para no señalar un pozo." },
 };
 
 // What to ask before turning each switch off (0) or on (1).
@@ -47,6 +50,7 @@ export const switchQuestions: Record<string, [string, string]> = {
   community_alerts: ["¿Dejar de registrar avisos de vecinos?", "¿Registrar avisos de vecinos en sombra? Nadie los va a recibir."],
   official_alerts: ["¿Dejar de registrar los envíos de alertas oficiales?", "¿Registrar en sombra los envíos de alertas oficiales? Nadie los va a recibir."],
   places_enabled: ["¿Quitar los lugares para seguir de las apps?", "¿Mostrar los lugares para seguir a todas las personas?"],
+  wells_enabled: ["¿Ocultar la sección de agua de pozo a todas las personas?", "¿Mostrar la sección de agua de pozo a todas las personas?"],
 };
 export const waterSources: Record<string, { name: string; items: string }> = {
   SMN: { name: "Servicio Meteorológico Nacional: alertas por lluvia y tormenta", items: "alertas en la lista" },
@@ -61,6 +65,15 @@ export const alertEvents: Record<string, string> = {
   VENCIDA: "Venció", RETIRADA: "Se retiró", CANCELADA: "Se canceló", PAUSADA: "Se pausó", REANUDADA: "Se reanudó",
 };
 export const alertViews = { open: "Abiertas", review: "Para revisar", all: "Todas" } as const;
+
+export const wellStatuses: Record<string, string> = {
+  SUPERA: "Supera el límite", SUPERA_GENERAL: "Supera el límite general", DEPENDE_ZONA: "Depende de la zona", NO_COMPARABLE: "No se puede comparar", NO_SUPERA: "No supera",
+};
+export type WellSample = {
+  id: string; latitude: number; longitude: number; province: string; sampledOn: string; laboratory: string; createdAt: string; hidden: boolean;
+  results: { substance: string; value: number; unit: string; lessThan: boolean; status: string }[];
+};
+export type WellList = { samples: WellSample[] | null; page: number; hasNextPage: boolean; names: Record<string, string> };
 
 export type WaterAlert = {
   id: string; origin: keyof typeof alertOrigins; level: number; state: keyof typeof alertStates; paused: boolean; title: string; reason: string;
