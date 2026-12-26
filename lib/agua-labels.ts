@@ -8,6 +8,8 @@ export const waterQueues = { flagged: "Denunciados", active: "En el mapa", hidde
 export const waterActions: Record<string, string> = {
   hide: "Ocultó el aviso", show: "Volvió a mostrar el aviso", resolve: "Marcó como resuelto", reopen: "Reabrió el aviso",
   dismiss_flags: "Descartó las denuncias", remove_photo: "Eliminó la foto", delete: "Eliminó el aviso", config: "Cambió un ajuste", import: "Pidió una importación",
+  alert_pause: "Pausó una alerta", alert_resume: "Reanudó una alerta", alert_cancel: "Canceló una alerta",
+  alert_mark_correct: "Marcó una alerta como correcta", alert_mark_false: "Marcó una alerta como falsa alarma", alert_clear_verdict: "Borró la evaluación de una alerta",
 };
 export const waterSettings: Record<string, { label: string; help: string }> = {
   reports_enabled: { label: "Reportar Agua activado", help: "1 lo muestra en las apps; 0 lo pausa. En pausa, los teléfonos guardan los avisos y los envían después." },
@@ -25,6 +27,15 @@ export const waterSettings: Record<string, { label: string; help: string }> = {
   photo_flags_to_hide: { label: "Denuncias para retirar una foto", help: "El aviso sigue en el mapa." },
   duplicate_minutes: { label: "Repetidos: minutos", help: "Un mismo teléfono que repite el mismo aviso cerca reemplaza el anterior." },
   duplicate_meters: { label: "Repetidos: metros", help: "Distancia para considerar repetido un aviso del mismo teléfono." },
+  community_alerts: { label: "Avisos de vecinos: modo", help: "0 apagado; 1 en sombra: se registran acá y nadie los recibe; 2 visibles en las apps (todavía bloqueado: falta contar cuentas verificadas en lugar de teléfonos)." },
+  official_alerts: { label: "Alertas oficiales: registrar envíos", help: "1 registra en sombra a quién se le avisaría; 0 apagado. No cambia lo que muestran las apps." },
+  places_enabled: { label: "Lugares para seguir en las apps", help: "1 permite elegir lugares. Las apps aclaran que todavía no llegan notificaciones." },
+  community_min_reports: { label: "Aviso de vecinos: avisos necesarios", help: "Calles anegadas y agua en ascenso. Los desagües tapados no cuentan." },
+  community_min_phones: { label: "Aviso de vecinos: teléfonos distintos", help: "Si esta cantidad de teléfonos marca Grave, la alerta sube de nivel." },
+  community_minutes: { label: "Aviso de vecinos: minutos", help: "Antigüedad máxima de los avisos que cuentan." },
+  community_meters: { label: "Aviso de vecinos: metros", help: "Distancia máxima entre los avisos." },
+  community_alert_minutes: { label: "Aviso de vecinos: duración en minutos", help: "Desde el último aviso. Si no llegan más, vence." },
+  alert_cooldown_minutes: { label: "Minutos entre notificaciones por lugar", help: "Dentro de ese tiempo, otra alerta del mismo tipo espera, salvo que sea más grave." },
 };
 
 // What to ask before turning each switch off (0) or on (1).
@@ -33,12 +44,37 @@ export const switchQuestions: Record<string, [string, string]> = {
   imports_enabled: ["¿Dejar de descargar datos oficiales? Las apps van a mostrar las alertas como desactualizadas.", "¿Empezar a descargar datos oficiales?"],
   official_enabled: ["¿Ocultar las alertas del SMN a todas las personas?", "¿Mostrar las alertas del SMN a todas las personas?"],
   history_enabled: ["¿Ocultar las inundaciones pasadas a todas las personas?", "¿Mostrar las inundaciones pasadas a todas las personas?"],
+  community_alerts: ["¿Dejar de registrar avisos de vecinos?", "¿Registrar avisos de vecinos en sombra? Nadie los va a recibir."],
+  official_alerts: ["¿Dejar de registrar los envíos de alertas oficiales?", "¿Registrar en sombra los envíos de alertas oficiales? Nadie los va a recibir."],
+  places_enabled: ["¿Quitar los lugares para seguir de las apps?", "¿Mostrar los lugares para seguir a todas las personas?"],
 };
 export const waterSources: Record<string, { name: string; items: string }> = {
   SMN: { name: "Servicio Meteorológico Nacional: alertas por lluvia y tormenta", items: "alertas en la lista" },
   IGN: { name: "Instituto Geográfico Nacional: inundaciones registradas, 1970 a 2015", items: "departamentos" },
 };
 export const sourceStatuses = { OK: "Al día", STALE: "Desactualizada", NEVER: "Sin datos todavía" } as const;
+
+export const alertOrigins = { COMUNIDAD: "Aviso de vecinos", OFICIAL: "Alerta oficial · SMN" } as const;
+export const alertStates = { ACTIVA: "Activa", SIN_CONFIRMAR: "Sin confirmar", VENCIDA: "Vencida", RETIRADA: "Retirada", CANCELADA: "Cancelada" } as const;
+export const alertEvents: Record<string, string> = {
+  CREADA: "Empezó", ESCALADA: "Subió de nivel", BAJA: "Bajó de nivel", SIN_CONFIRMAR: "Quedó sin confirmar", CONFIRMADA: "Se volvió a confirmar",
+  VENCIDA: "Venció", RETIRADA: "Se retiró", CANCELADA: "Se canceló", PAUSADA: "Se pausó", REANUDADA: "Se reanudó",
+};
+export const alertViews = { open: "Abiertas", review: "Para revisar", all: "Todas" } as const;
+
+export type WaterAlert = {
+  id: string; origin: keyof typeof alertOrigins; level: number; state: keyof typeof alertStates; paused: boolean; title: string; reason: string;
+  provinces: string[]; latitude: number | null; longitude: number | null; radiusMeters: number | null; reports: number; phones: number;
+  startedAt: string; updatedAt: string; expiresAt: string; closedAt: string | null; notified: number; waiting: number;
+  verdict: "CORRECTA" | "FALSA" | null; verdictNote: string; url: string | null;
+  events: { kind: string; level: number; detail: string; at: string }[];
+  evidence: { id: string; type: keyof typeof waterTypes; severity: keyof typeof waterSeverities; description: string; observedAt: string; hidden: boolean; resolved: boolean }[];
+};
+export type WaterAlertLog = {
+  alerts: WaterAlert[] | null; page: number; hasNextPage: boolean; places: number; communityMode: number; officialMode: number;
+  lastWeek: { origin: keyof typeof alertOrigins; alerts: number; notified: number; correct: number; false: number }[];
+  evaluatedAt: string | null; failedAt: string | null; error: string | null;
+};
 
 export type WaterSource = {
   id: string; status: keyof typeof sourceStatuses; nextAttemptAt: string; lastAttemptAt: string | null; lastSuccessAt: string | null;

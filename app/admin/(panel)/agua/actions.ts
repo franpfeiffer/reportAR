@@ -36,3 +36,7 @@ export async function saveWaterSetting(key: string, value: number) {
 export async function runWaterSource(id: string) {
   return send(`sources/${encodeURIComponent(id)}/run`, "POST");
 }
+
+export async function updateWaterAlert(id: string, action: string, note: string) {
+  return send(`alerts/${encodeURIComponent(id)}`, "PATCH", { action, note });
+}

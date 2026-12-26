@@ -9,7 +9,7 @@ export function SettingForm({ setting }: { setting: WaterSetting }) {
   const text = waterSettings[setting.key] ?? { label: setting.key, help: "" };
   const [result, save, pending] = useActionState(async (previous: AguaResult, form: FormData) => {
     const value = Number(form.get("value"));
-    const question = switchQuestions[setting.key]?.[value === 1 ? 1 : 0];
+    const question = switchQuestions[setting.key]?.[value >= 1 ? 1 : 0];
     if (question && !window.confirm(question)) return previous;
     return saveWaterSetting(setting.key, value);
   }, {});
