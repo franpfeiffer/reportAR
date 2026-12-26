@@ -8,6 +8,6 @@
   },
   "peerDependencies": {
     "@neondatabase/auth": "0.6.0-beta",
-    "next": "16.4.3"
+    "next": "16.4.6"
   }
 }
