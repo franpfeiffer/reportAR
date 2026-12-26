@@ -2,14 +2,15 @@
 
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
-import { waterSettings, type WaterSetting } from "@/lib/agua-labels";
+import { switchQuestions, waterSettings, type WaterSetting } from "@/lib/agua-labels";
 import { saveWaterSetting, type AguaResult } from "../actions";
 
 export function SettingForm({ setting }: { setting: WaterSetting }) {
   const text = waterSettings[setting.key] ?? { label: setting.key, help: "" };
   const [result, save, pending] = useActionState(async (previous: AguaResult, form: FormData) => {
     const value = Number(form.get("value"));
-    if (setting.key === "reports_enabled" && !window.confirm(value === 1 ? "¿Activar Reportar Agua para todas las personas?" : "¿Pausar Reportar Agua para todas las personas?")) return previous;
+    const question = switchQuestions[setting.key]?.[value === 1 ? 1 : 0];
+    if (question && !window.confirm(question)) return previous;
     return saveWaterSetting(setting.key, value);
   }, {});
   return (

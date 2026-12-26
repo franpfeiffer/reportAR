@@ -1,4 +1,4 @@
-import { getAgua, type WaterSetting } from "@/lib/agua";
+import { getAgua, switchQuestions, type WaterSetting } from "@/lib/agua";
 import { AguaNav } from "../agua-nav";
 import { SettingForm } from "./setting-form";
 
@@ -6,7 +6,7 @@ export const instant = false;
 
 export default async function AguaSettingsPage() {
   const { settings } = await getAgua<{ settings: WaterSetting[] }>("config");
-  const ordered = settings.toSorted((a, b) => Number(b.key === "reports_enabled") - Number(a.key === "reports_enabled"));
+  const ordered = settings.toSorted((a, b) => Number(b.key in switchQuestions) - Number(a.key in switchQuestions));
   return (
     <main className="admin-shell py-6">
       <h1 className="text-xl font-bold tracking-[-.02em]">Ajustes de Reportar Agua</h1>

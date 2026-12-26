@@ -6,7 +6,7 @@ import { adminFetch } from "@/lib/api";
 export type AguaResult = { error?: string; ok?: boolean };
 
 // Admin authorization and validation happen in the Go API with the caller's own token.
-async function send(path: string, method: "PATCH" | "DELETE", body?: unknown): Promise<AguaResult> {
+async function send(path: string, method: "PATCH" | "DELETE" | "POST", body?: unknown): Promise<AguaResult> {
   try {
     const response = await adminFetch(`/api/admin/agua/${path}`, {
       method,
@@ -31,4 +31,8 @@ export async function moderateWater(id: string, action: string, note: string) {
 
 export async function saveWaterSetting(key: string, value: number) {
   return send("config", "PATCH", { key, value });
+}
+
+export async function runWaterSource(id: string) {
+  return send(`sources/${encodeURIComponent(id)}/run`, "POST");
 }

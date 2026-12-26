@@ -4,6 +4,7 @@ import { waterQueues } from "@/lib/agua";
 export function AguaNav({ current }: { current: string }) {
   const links = [
     ...Object.entries(waterQueues).map(([key, label]) => ({ key, label, href: `/admin/agua?queue=${key}` })),
+    { key: "fuentes", label: "Fuentes", href: "/admin/agua/fuentes" },
     { key: "registro", label: "Registro", href: "/admin/agua/registro" },
     { key: "ajustes", label: "Ajustes", href: "/admin/agua/ajustes" },
   ];

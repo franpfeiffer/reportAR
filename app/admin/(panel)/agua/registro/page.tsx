@@ -1,12 +1,13 @@
 import { formatDateTime } from "@/components/status-pill";
 import { pageNumber } from "@/lib/api";
-import { getAgua, waterActions, waterSettings, type WaterAuditEntry } from "@/lib/agua";
+import { getAgua, waterActions, waterSettings, waterSources, type WaterAuditEntry } from "@/lib/agua";
 import { AguaNav, Pager } from "../agua-nav";
 
 export const instant = false;
 
 function detail({ action, details }: WaterAuditEntry) {
   if (action === "config") return `${waterSettings[details.key]?.label ?? details.key}: ${details.from} → ${details.to}`;
+  if (action === "import") return waterSources[details.source]?.name ?? String(details.source);
   return details.note || "—";
 }
 
