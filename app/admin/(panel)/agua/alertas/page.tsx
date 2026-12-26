@@ -15,7 +15,7 @@ function AlertCard({ alert }: { alert: WaterAlert }) {
     <li className={`surface border-l-4 p-4 ${official ? "border-l-teal" : "border-l-coral"}`}>
       <p className="text-xs font-bold uppercase tracking-wide">{alertOrigins[alert.origin]}</p>
       <h2 className="mt-1 font-semibold">{alert.title}</h2>
-      <p className="mt-1 text-sm">{alertStates[alert.state]}{alert.paused && !alert.closedAt && " · Pausada"} · Nivel {alert.level} · {alert.provinces.join(", ")}</p>
+      <p className="mt-1 text-sm">{alertStates[alert.state]}{alert.paused && !alert.closedAt && " · Pausada"} · Nivel {alert.level}{alert.provinces.length > 0 && ` · ${alert.provinces.join(", ")}`}</p>
       <p className="mt-2 text-sm">{alert.reason}</p>
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-muted">Empezó</dt><dd>{formatDateTime(alert.startedAt)}</dd>
