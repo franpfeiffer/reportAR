@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { waterQueues } from "@/lib/agua";
+
+export function AguaNav({ current }: { current: string }) {
+  const links = [
+    ...Object.entries(waterQueues).map(([key, label]) => ({ key, label, href: `/admin/agua?queue=${key}` })),
+    { key: "registro", label: "Registro", href: "/admin/agua/registro" },
+    { key: "ajustes", label: "Ajustes", href: "/admin/agua/ajustes" },
+  ];
+  return (
+    <nav aria-label="Secciones de Reportar Agua" className="mt-4 flex flex-wrap gap-2">
+      {links.map(link => (
+        <Link key={link.key} href={link.href} aria-current={current === link.key ? "page" : undefined}
+          className="inline-flex min-h-9 items-center rounded-md border border-line bg-paper px-3 text-sm font-semibold hover:bg-mist aria-[current=page]:border-teal aria-[current=page]:bg-mist aria-[current=page]:underline">
+          {link.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function Pager({ page, hasNextPage, href }: { page: number; hasNextPage: boolean; href: (page: number) => string }) {
+  if (page === 1 && !hasNextPage) return null;
+  return (
+    <nav aria-label="Páginas" className="mt-4 flex items-center gap-4 text-sm">
+      {page > 1 && <Link href={href(page - 1)} className="civic-link">← Anterior</Link>}
+      <span className="text-muted">Página {page}</span>
+      {hasNextPage && <Link href={href(page + 1)} className="civic-link">Siguiente →</Link>}
+    </nav>
+  );
+}
