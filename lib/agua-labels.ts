@@ -37,6 +37,7 @@ export const waterSettings: Record<string, { label: string; help: string }> = {
   community_meters: { label: "Aviso de vecinos: metros", help: "Distancia máxima entre los avisos." },
   community_alert_minutes: { label: "Aviso de vecinos: duración en minutos", help: "Desde el último aviso. Si no llegan más, vence." },
   alert_cooldown_minutes: { label: "Minutos entre notificaciones por lugar", help: "Dentro de ese tiempo, otra alerta del mismo tipo espera, salvo que sea más grave." },
+  pilot_area: { label: "Zona de la prueba piloto", help: "0 recibe avisos de todo el país. Con el código de una provincia (Santa Fe: 82) o de un municipio (ciudad de Santa Fe: 820147), recibe solo los de ahí. El mapa y las alertas no cambian." },
   wells_enabled: { label: "Agua de pozo en las apps", help: "1 muestra la sección para cargar análisis de laboratorio y el mapa por zonas; 0 la oculta. Borrar lo compartido funciona siempre." },
   wells_min_phones: { label: "Agua de pozo: teléfonos por zona", help: "Una zona de unos 10 km muestra una sustancia recién con esta cantidad de teléfonos, para no señalar un pozo." },
 };
