@@ -51,7 +51,34 @@ export default function PrivacyPage() {
           veces la misma.
         </li>
       </ul>
-      <p>No usamos publicidad, no vendemos datos y no usamos herramientas de analítica ni rastreo.</p>
+      <p>No vendemos datos, no usamos herramientas de analítica y no te seguimos en otras apps ni sitios.</p>
+
+      <h2>Publicidad y ReportAR Pro</h2>
+      <p>
+        Desde la versión 0.4, la versión gratis de la app muestra anuncios de Google AdMob en Inicio, Explorar y Mis
+        reportes. No hay anuncios en Reportar Agua, junto a las alertas ni mientras hacés un reporte.
+      </p>
+      <ul>
+        <li>
+          <strong>Anuncios no personalizados:</strong> le pedimos a Google que no use tu actividad para elegirlos, y la
+          app no usa el identificador de publicidad del teléfono. No le mandamos tus reportes, tus lugares, tus
+          análisis ni el punto de tu GPS.
+        </li>
+        <li>
+          <strong>Qué recibe Google:</strong> para mostrar y medir los anuncios y evitar fraudes, su herramienta recibe tu
+          dirección IP (de la que puede estimar una zona aproximada), datos del teléfono y de la app, identificadores
+          propios de la app, qué anuncios viste o tocaste y datos de errores y rendimiento. Más información en{" "}
+          <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google estos datos</a>.
+        </li>
+        <li>
+          <strong>ReportAR Pro:</strong> es una suscripción opcional que saca los anuncios. La cobran Apple o Google. No vemos tu
+          tarjeta ni guardamos tu compra en nuestro servidor: la app le pregunta a la tienda si está activa.
+        </li>
+        <li>
+          <strong>PDF y reportes que seguís:</strong> los PDF se arman en tu teléfono y solo salen si los compartís. La lista
+          de reportes que seguís también queda en tu teléfono.
+        </li>
+      </ul>
 
       <h2>Los reportes son públicos</h2>
       <p>
@@ -142,7 +169,10 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Apple y Google:</strong> la app consulta App Store o Google Play para saber si hay una versión
-          nueva y pedirte que actualices. No les mandamos datos tuyos ni de tus reportes.
+          nueva y pedirte que actualices, y si tenés ReportAR Pro. No les mandamos tus reportes.
+        </li>
+        <li>
+          <strong>Google AdMob:</strong> muestra los anuncios de la versión gratis, como se explica arriba.
         </li>
       </ul>
       <p>Algunos de estos proveedores están fuera de Argentina, así que los datos pueden transferirse a otros países.</p>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Reglas para publicar reportes en ReportAR.",
 };
 
-const UPDATED = "20 de noviembre de 2026";
+const UPDATED = "28 de diciembre de 2026";
 
 export default function TermsPage() {
   const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -56,6 +56,15 @@ export default function TermsPage() {
         Sos responsable de lo que publicás. Al enviar un reporte nos permitís mostrarlo públicamente y compartirlo
         con el municipio que corresponde para que pueda gestionarlo. Podés pedir que lo borremos en cualquier
         momento escribiendo a {mail} con el código del reporte.
+      </p>
+
+      <h2>ReportAR Pro</h2>
+      <p>
+        Reportar, ver los mapas y las alertas es gratis. ReportAR Pro es una suscripción mensual opcional que saca la
+        publicidad, arma tus reclamos y análisis de pozo en PDF y te deja seguir reportes de otros vecinos. El precio
+        se muestra antes de comprar. Se renueva sola cada mes hasta que la canceles desde tu cuenta de Apple o de
+        Google Play, y seguís teniendo Pro hasta el final del período pagado. Los reembolsos los maneja cada tienda.
+        Tener Pro no hace que un reclamo se atienda antes.
       </p>
 
       <h2>Privacidad</h2>
