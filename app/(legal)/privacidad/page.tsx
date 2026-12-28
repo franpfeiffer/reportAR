@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Qué datos usa ReportAR, para qué y cómo pedir que se borren.",
 };
 
-const UPDATED = "20 de noviembre de 2026";
+const UPDATED = "28 de diciembre de 2026";
 
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -47,7 +47,8 @@ export default function PrivacyPage() {
           <strong>Dirección IP:</strong> la usamos para limitar los envíos (máximo 10 por hora) y evitar abusos.
           Guardamos solo un hash de la IP, no la IP en sí, y lo borramos después de un día sin actividad. Los
           registros técnicos del servidor pueden incluir la IP por un tiempo corto, para seguridad y
-          diagnóstico.
+          diagnóstico. Si denunciás un reporte, guardamos junto a la denuncia un hash de la IP, para no contar dos
+          veces la misma.
         </li>
       </ul>
       <p>No usamos publicidad, no vendemos datos y no usamos herramientas de analítica ni rastreo.</p>
@@ -62,6 +63,36 @@ export default function PrivacyPage() {
         Con los reportes de robo de los últimos 90 días mostramos un mapa de zonas (ninguno, pocos, algunos o
         muchos robos reportados), agrupados en cuadrículas de unos 500 metros. Una zona solo se marca si tiene al
         menos 3 reportes. Este mapa se basa en lo que reportan los vecinos y no es un dato oficial.
+      </p>
+
+      <h2>Reportar Agua</h2>
+      <p>
+        En esta sección los vecinos avisan sobre calles anegadas, desagües tapados y agua en ascenso. La
+        habilitamos de a poco, por zona. Usa estos datos:
+      </p>
+      <ul>
+        <li>
+          <strong>El aviso:</strong> tipo, gravedad, cuándo lo viste, el punto en el mapa y, si querés, una
+          descripción y una foto. Son públicos, sin decir quién los mandó. El punto se guarda con una precisión de
+          unos 11 metros, así que puede señalar una casa: si te preocupa, marcá la esquina.
+        </li>
+        <li>
+          <strong>Foto:</strong> le sacamos los datos ocultos, como el lugar y el modelo del teléfono, antes de
+          publicarla.
+        </li>
+        <li>
+          <strong>Identificador del teléfono:</strong> la app crea un código al azar, que no sale de tu cuenta ni de
+          tu número. Guardamos solo un hash, para limitar los envíos, detectar repetidos y contar denuncias. A los 30
+          días borramos lo que une un aviso con un teléfono, y también las denuncias y los votos de “ya no hay agua”.
+        </li>
+        <li>
+          <strong>Sin conexión:</strong> el aviso queda guardado en tu teléfono hasta que se pueda enviar.
+        </li>
+      </ul>
+      <p>
+        Los avisos salen del mapa cuando vencen o se resuelven, pero los conservamos como historial. No se los
+        enviamos a TypeSafe. Son información de vecinos, no una alerta oficial: ante una emergencia, llamá al 911 o a
+        Defensa Civil (103).
       </p>
 
       <h2>Para qué los usamos</h2>
@@ -93,8 +124,8 @@ export default function PrivacyPage() {
           de sus servidores, que reciben la zona del mapa que estás mirando.
         </li>
         <li>
-          <strong>Proveedores de infraestructura:</strong> Neon (base de datos en Brasil y almacenamiento de fotos
-          en Estados Unidos), nuestro servidor privado y Vercel (panel web). Solo procesan los datos para
+          <strong>Proveedores de infraestructura:</strong> Neon (base de datos y almacenamiento de fotos en
+          Estados Unidos), nuestro servidor privado y Vercel (panel web). Solo procesan los datos para
           prestarnos el servicio.
         </li>
         <li>
