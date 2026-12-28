@@ -67,8 +67,8 @@ export default function PrivacyPage() {
 
       <h2>Reportar Agua</h2>
       <p>
-        En esta sección los vecinos avisan sobre calles anegadas, desagües tapados y agua en ascenso. La
-        habilitamos de a poco, por zona. Usa estos datos:
+        En esta sección los vecinos avisan sobre calles anegadas, desagües tapados y agua en ascenso.
+        También muestra alertas oficiales, deja seguir lugares y guardar análisis de agua de pozo. Usa estos datos:
       </p>
       <ul>
         <li>
@@ -87,6 +87,18 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Sin conexión:</strong> el aviso queda guardado en tu teléfono hasta que se pueda enviar.
+        </li>
+        <li>
+          <strong>Lugares que seguís (opcional):</strong> guardamos el punto redondeado a unos 100 metros, el radio y
+          qué alertas elegiste, junto a un hash de un código que solo tiene tu teléfono. No los mostramos a nadie ni
+          los unimos con tus avisos. El nombre que les ponés queda en tu teléfono. Se borran cuando los quitás, o
+          después de 180 días sin que abras la app.
+        </li>
+        <li>
+          <strong>Análisis de agua de pozo (opcional):</strong> quedan en tu teléfono, salvo que elijas compartirlos.
+          Si los compartís, recibimos la zona aproximada (alrededor de 1 km), la fecha, el laboratorio y los
+          resultados, nunca el lugar exacto. Al público le mostramos solo totales por zonas de unos 10 km, y recién
+          cuando hay datos de al menos 3 teléfonos. Podés borrar lo compartido desde la app.
         </li>
       </ul>
       <p>
