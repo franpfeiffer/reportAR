@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: "ReportAR", locale: "es_AR", type: "website", images: [{ url: "/compartir-ciudad.jpg", width: 1200, height: 630, alt: "ReportAR: avisá lo que anda mal en tu calle" }] },
+  openGraph: { title, description, url: "/", siteName: "ReportAR", locale: "es_AR", type: "website", images: [{ url: "/compartir-descargar.jpg", width: 1200, height: 630, alt: "ReportAR: avisá lo que anda mal en tu calle" }] },
   twitter: { card: "summary_large_image" },
 };
 
@@ -29,7 +29,7 @@ const emergencies = [
   ["106", "Prefectura, en el río"],
 ];
 
-function Download({ children = "Bajar para iPhone", className = "" }: { children?: React.ReactNode; className?: string }) {
+function Download({ children = "Descargar para iPhone", className = "" }: { children?: React.ReactNode; className?: string }) {
   return <a href="/app" className={`${styles.download} ${className}`}>{children}</a>;
 }
 
@@ -67,7 +67,7 @@ export default function HomePage() {
         </section>
 
         <section id="preguntas" className={styles.questions}>
-          <h2>Antes de bajarla</h2>
+          <h2>Antes de descargarla</h2>
           <dl>
             <div><dt>¿Cuánto sale?</dt><dd>Nada. La app tiene anuncios. Si no los querés ver, hay una suscripción de US$ 1,99 por mes que los saca y suma extras.</dd></div>
             <div><dt>¿Se ve quién avisó?</dt><dd>No. No te pedimos una cuenta y tu nombre no aparece en el mapa.</dd></div>
